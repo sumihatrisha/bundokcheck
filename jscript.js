@@ -462,21 +462,22 @@ function getVerdict(weather) {
 
     if (danger) {
 
-        level = "Major";
+        level = "Don't go";
 
     }
 
     else if (caution) {
 
-        level = "Moderate";
+        level = "Careful";
 
     }
 
     else {
 
-        level = "Minor";
+        level = "Go";
 
     }
+
 
 
     return {
