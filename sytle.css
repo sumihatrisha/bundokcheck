@@ -1,0 +1,719 @@
+
+/* =====================================
+   GENERAL SETTINGS
+===================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f5f7f4;
+    color: #1d3026;
+}
+
+
+/* =====================================
+   HEADER
+===================================== */
+
+header {
+    background: white;
+    padding: 14px 7%;
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+    gap: 36px;
+    border-bottom: 1px solid #e5ebe5;
+}
+
+.logo {
+    font-size: 23px;
+    font-weight: bold;
+    color: #26734d;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.logo span {
+    color: #26382e;
+}
+
+.site-nav {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+    margin-right: auto;
+}
+
+.site-nav a,
+.hero-text-link {
+    color: #53645a;
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.site-nav a:hover,
+.hero-text-link:hover {
+    color: #26734d;
+}
+
+.api-key-bar {
+    display: grid;
+    grid-template-columns: auto;
+    gap: 4px;
+    min-width: 280px;
+}
+
+.api-key-bar label {
+    color: #849087;
+    font-size: 10px;
+    font-weight: bold;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+}
+
+.api-key-controls {
+    display: flex;
+    gap: 6px;
+}
+
+.api-key-controls input {
+    min-width: 0;
+    flex: 1;
+    padding: 8px 10px;
+    border: 1px solid #dfe7df;
+    border-radius: 8px;
+    color: #1d3026;
+    font: inherit;
+    font-size: 12px;
+}
+
+.api-key-controls input:focus {
+    outline: 2px solid #26734d;
+    outline-offset: 1px;
+}
+
+.api-key-controls button {
+    padding: 8px 12px;
+    background: #26734d;
+    color: white;
+}
+
+.api-key-controls button:hover {
+    background: #1c5c3c;
+}
+
+.api-key-status {
+    min-height: 12px;
+    color: #849087;
+    font-size: 10px;
+}
+
+
+/* =====================================
+   MAIN CONTAINER
+===================================== */
+
+.container {
+    max-width: 1200px;
+    margin: auto;
+    padding: 40px 25px;
+}
+
+
+/* =====================================
+   HERO SECTION
+===================================== */
+
+.hero {
+    position: relative;
+    display: flex;
+    align-items: center;
+    min-height: 540px;
+    padding: 70px max(7%, calc((100% - 1200px) / 2));
+    overflow: hidden;
+    color: white;
+    background:
+        linear-gradient(90deg, rgba(13, 31, 24, .82) 0%, rgba(13, 31, 24, .56) 45%, rgba(13, 31, 24, .12) 100%),
+        linear-gradient(0deg, rgba(12, 27, 21, .3), transparent 35%),
+        url("https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=2200&q=85") center 48% / cover;
+}
+
+.hero-content {
+    max-width: 620px;
+}
+
+.hero-eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: #d3e2d4;
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 2.2px;
+}
+
+.hero-eyebrow span {
+    width: 22px;
+    height: 1px;
+    background: #b7d1b8;
+}
+
+.hero h1 {
+    margin-top: 21px;
+    font-size: clamp(52px, 7vw, 82px);
+    letter-spacing: -3px;
+    line-height: .98;
+}
+
+.hero h1 em {
+    color: #c9dfc5;
+    font-family: Georgia, serif;
+    font-weight: 400;
+}
+
+.hero-description {
+    max-width: 440px;
+    margin-top: 22px;
+    color: rgba(255, 255, 255, .84);
+    font-size: 15px;
+    line-height: 1.8;
+}
+
+.hero-actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 24px;
+    margin-top: 30px;
+}
+
+.hero-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 24px;
+    padding: 14px 18px;
+    border-radius: 8px;
+    background: #d7e8d2;
+    color: #1d3828;
+    font-size: 13px;
+    font-weight: bold;
+    text-decoration: none;
+    transition: background .2s, transform .2s;
+}
+
+.hero-button:hover {
+    transform: translateY(-2px);
+    background: white;
+}
+
+.hero-button span {
+    font-size: 18px;
+}
+
+.hero-text-link {
+    color: white;
+}
+
+.hero-caption {
+    position: absolute;
+    right: 7%;
+    bottom: 30px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: rgba(255, 255, 255, .8);
+    font-size: 11px;
+    letter-spacing: .3px;
+}
+
+.caption-line {
+    width: 28px;
+    height: 1px;
+    background: rgba(255, 255, 255, .75);
+}
+
+.intro-strip {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 22px;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 25px;
+    border-bottom: 1px solid #e3e9e2;
+}
+
+.intro-stat {
+    display: flex;
+    align-items: baseline;
+    gap: 9px;
+    white-space: nowrap;
+}
+
+.intro-stat strong {
+    color: #26734d;
+    font-size: 23px;
+}
+
+.intro-stat span,
+.intro-strip > p {
+    color: #78857c;
+    font-size: 12px;
+}
+
+.region-tags {
+    display: flex;
+    gap: 8px;
+}
+
+.region-tags span {
+    padding: 7px 11px;
+    border: 1px solid #e0e8df;
+    border-radius: 30px;
+    color: #53645a;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+
+/* =====================================
+   DASHBOARD
+===================================== */
+
+.dashboard {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr;
+    gap: 20px;
+}
+
+.card {
+    background: white;
+    border: 1px solid #e5ebe5;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.03);
+}
+
+.card-header {
+    padding: 20px;
+    border-bottom: 1px solid #e9eee9;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.card-header h2 {
+    font-size: 15px;
+}
+
+.card-header span {
+    color: #849087;
+    font-size: 12px;
+}
+
+.mountain-search {
+    display: flex;
+    gap: 8px;
+    padding: 14px 20px;
+}
+
+.mountain-search input {
+    min-width: 0;
+    flex: 1;
+    padding: 11px 12px;
+    border: 1px solid #dfe7df;
+    border-radius: 9px;
+    color: #1d3026;
+    font: inherit;
+    font-size: 13px;
+}
+
+.mountain-search input:focus {
+    outline: 2px solid #26734d;
+    outline-offset: 1px;
+}
+
+.mountain-search button {
+    background: #26734d;
+    color: white;
+}
+
+.mountain-search button:hover {
+    background: #1c5c3c;
+}
+
+.search-status {
+    padding: 0 20px 12px;
+    color: #849087;
+    font-size: 12px;
+}
+
+.search-status:empty {
+    display: none;
+}
+
+.visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+
+/* =====================================
+   MAP
+===================================== */
+
+#map {
+    height: 530px;
+    width: 100%;
+}
+
+
+/* =====================================
+   WEATHER CARD
+===================================== */
+
+.weather-card {
+    padding: 22px;
+}
+
+.label {
+    color: #87938a;
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+.mountain-name {
+    font-size: 25px;
+    margin-top: 8px;
+}
+
+.mountain-location {
+    color: #87938a;
+    font-size: 13px;
+    margin-top: 5px;
+}
+
+
+/* =====================================
+   WEATHER VERDICT
+===================================== */
+
+.verdict {
+    padding: 16px;
+    margin: 22px 0;
+    border-radius: 12px;
+    background: #e9f4ed;
+    color: #26734d;
+}
+
+.verdict.yellow {
+    background: #fff3d8;
+    color: #9b6a12;
+}
+
+.verdict.red {
+    background: #fdebea;
+    color: #b83d38;
+}
+
+.verdict h3 {
+    font-size: 18px;
+    margin-bottom: 5px;
+}
+
+.verdict p {
+    font-size: 12px;
+}
+
+
+/* =====================================
+   WEATHER METRICS
+===================================== */
+
+.metrics {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 9px;
+}
+
+.metric {
+    background: #f5f8f5;
+    padding: 13px 8px;
+    border-radius: 10px;
+}
+
+.metric p {
+    color: #849087;
+    font-size: 10px;
+    margin-bottom: 8px;
+}
+
+.metric h3 {
+    font-size: 17px;
+}
+
+
+/* =====================================
+   WEATHER FORECAST
+===================================== */
+
+.forecast-title {
+    margin: 23px 0 12px;
+    font-size: 13px;
+}
+
+.forecast {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+}
+
+.day {
+    border: 1px solid #e5ebe5;
+    border-radius: 10px;
+    padding: 13px 5px;
+    text-align: center;
+}
+
+.day p {
+    font-size: 11px;
+    color: #849087;
+}
+
+.day h3 {
+    margin: 8px 0;
+    font-size: 20px;
+}
+
+.day small {
+    font-size: 10px;
+    color: #849087;
+}
+
+
+/* =====================================
+   BUTTONS
+===================================== */
+
+.button-group {
+    display: flex;
+    gap: 10px;
+    margin-top: 18px;
+}
+
+button {
+    border: none;
+    padding: 13px;
+    border-radius: 9px;
+    cursor: pointer;
+    font-weight: bold;
+    font-size: 12px;
+}
+
+.check-btn {
+    background: #26734d;
+    color: white;
+    flex: 1;
+}
+
+.check-btn:hover {
+    background: #1c5c3c;
+}
+
+.map-btn {
+    background: #edf2ed;
+    color: #26382e;
+}
+
+button:disabled {
+    opacity: 0.6;
+    cursor: wait;
+}
+
+
+/* =====================================
+   STATUS MESSAGE
+===================================== */
+
+.status {
+    color: #849087;
+    font-size: 11px;
+    margin-top: 10px;
+    min-height: 15px;
+}
+
+
+/* =====================================
+   SAFETY PANEL
+===================================== */
+
+.safety {
+    background: #edf3ed;
+    border: 1px solid #e0e9e0;
+    padding: 18px;
+    border-radius: 13px;
+    margin-top: 16px;
+}
+
+.safety h3 {
+    font-size: 13px;
+    margin-bottom: 8px;
+}
+
+.safety p {
+    font-size: 11px;
+    color: #718078;
+    line-height: 1.7;
+}
+
+
+/* =====================================
+   FOOTER
+===================================== */
+
+footer {
+    margin-top: 30px;
+    padding: 20px 0;
+    color: #849087;
+    font-size: 11px;
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+}
+
+
+/* =====================================
+   RESPONSIVE DESIGN
+===================================== */
+
+@media (max-width: 850px) {
+
+    .dashboard {
+        grid-template-columns: 1fr;
+    }
+
+    .hero {
+        min-height: 490px;
+        padding: 60px 6%;
+    }
+
+    .intro-strip {
+        flex-wrap: wrap;
+    }
+
+    .intro-strip > p {
+        display: none;
+    }
+
+    #map {
+        height: 400px;
+    }
+
+}
+
+@media (max-width: 500px) {
+
+    header {
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 12px 18px;
+        padding: 13px 15px;
+    }
+
+    .logo {
+        font-size: 20px;
+    }
+
+    .site-nav {
+        order: 2;
+        width: 100%;
+        justify-content: space-between;
+        gap: 12px;
+    }
+
+    .site-nav a {
+        font-size: 12px;
+    }
+
+    .api-key-bar {
+        width: auto;
+        min-width: 0;
+        flex: 1;
+    }
+
+    .container {
+        padding: 25px 15px;
+    }
+
+    .hero h1 {
+        font-size: 54px;
+        letter-spacing: -2px;
+    }
+
+    .hero {
+        min-height: 480px;
+        padding: 50px 22px 70px;
+        background-position: 58% center;
+    }
+
+    .hero-description {
+        font-size: 14px;
+    }
+
+    .hero-actions {
+        gap: 17px;
+    }
+
+    .hero-caption {
+        right: 22px;
+        bottom: 20px;
+        font-size: 10px;
+    }
+
+    .intro-strip {
+        gap: 13px;
+        padding: 20px 15px;
+    }
+
+    .intro-stat {
+        gap: 6px;
+    }
+
+    .intro-stat strong {
+        font-size: 20px;
+    }
+
+    .intro-stat span {
+        font-size: 11px;
+    }
+
+    .region-tags {
+        width: 100%;
+    }
+
+    .region-tags span {
+        flex: 1;
+        text-align: center;
+        padding: 7px 5px;
+    }
+
+    footer {
+        display: block;
+        line-height: 2;
+    }
+
+}

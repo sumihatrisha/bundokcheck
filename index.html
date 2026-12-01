@@ -1,0 +1,238 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Bundok Check | Should I Climb Today?</title>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="sytle.css">
+
+    <!-- Leaflet CSS -->
+    <link rel="stylesheet"
+    href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+</head>
+
+<body>
+
+    <!-- HEADER -->
+    <header>
+        <a class="logo" href="#" aria-label="Bundok Check home">▲ Bundok <span>Check</span></a>
+
+        <nav class="site-nav" aria-label="Main navigation">
+            <a href="#mountains">Explore</a>
+            <a href="#map">Mountain map</a>
+            <a href="#weather">Weather</a>
+        </nav>
+
+        <form class="api-key-bar" id="apiKeyForm">
+            <label for="apiKey">OpenWeather API key</label>
+            <div class="api-key-controls">
+                <input
+                    id="apiKey"
+                    type="password"
+                    placeholder="Enter API key"
+                    autocomplete="off"
+                    spellcheck="false"
+                >
+                <button type="submit">Save</button>
+            </div>
+            <span class="api-key-status" id="apiKeyStatus" aria-live="polite"></span>
+        </form>
+    </header>
+
+    <main>
+
+        <!-- HERO SECTION -->
+        <section class="hero">
+            <div class="hero-content">
+                <p class="hero-eyebrow"><span></span> YOUR NEXT PHILIPPINE ADVENTURE</p>
+                <h1>Find your next<br><em>summit.</em></h1>
+                <p class="hero-description">
+                    From misty Cordillera peaks to volcanic trails in Mindanao,
+                    discover a mountain worth waking up for.
+                </p>
+                <div class="hero-actions">
+                    <a class="hero-button" href="#mountains">Explore mountains <span aria-hidden="true">↓</span></a>
+                    <a class="hero-text-link" href="#weather">Check the weather <span aria-hidden="true">↗</span></a>
+                </div>
+            </div>
+            <div class="hero-caption">
+                <span class="caption-line"></span>
+                <span>Find your footing. Respect the mountain.</span>
+            </div>
+        </section>
+
+        <section class="intro-strip" id="mountains" aria-label="Explore the Philippines">
+            <div class="intro-stat">
+                <strong id="mountainCount">--</strong>
+                <span>mountains to explore</span>
+            </div>
+            <p>One archipelago. A thousand ways to get outside.</p>
+            <div class="region-tags" aria-label="Mountain regions">
+                <span>Luzon</span><span>Visayas</span><span>Mindanao</span>
+            </div>
+        </section>
+
+        <!-- DASHBOARD -->
+        <section class="dashboard container">
+
+            <!-- MAP -->
+            <div class="card">
+
+                <div class="card-header">
+                    <h2>Explore Mountains</h2>
+                    <span>Select a mountain pin</span>
+                </div>
+
+                <form class="mountain-search" id="mountainSearchForm">
+                    <label class="visually-hidden" for="mountainSearch">
+                        Search mountains by name or location
+                    </label>
+                    <input
+                        id="mountainSearch"
+                        type="search"
+                        placeholder="Search mountains by name or location"
+                        list="mountainSearchOptions"
+                        autocomplete="off"
+                    >
+                    <datalist id="mountainSearchOptions"></datalist>
+                    <button type="submit">Search</button>
+                </form>
+                <p class="search-status" id="mountainSearchStatus" aria-live="polite"></p>
+
+                <div id="map"></div>
+
+            </div>
+
+            <!-- WEATHER INFORMATION -->
+            <div>
+
+                <div class="card weather-card" id="weather">
+
+                    <p class="label">MOUNTAIN CONDITIONS</p>
+
+                    <h2 class="mountain-name" id="mountainName">
+                        Mt. Pulag
+                    </h2>
+
+                    <p class="mountain-location" id="mountainLocation">
+                        Benguet · 2,926 meters
+                    </p>
+
+                    <!-- VERDICT -->
+                    <div class="verdict" id="verdict">
+
+                        <h3 id="verdictTitle">
+                            Waiting for weather
+                        </h3>
+
+                        <p id="verdictReason">
+                            Click Check Conditions to get started.
+                        </p>
+
+                    </div>
+
+                    <!-- WEATHER METRICS -->
+                    <div class="metrics">
+
+                        <div class="metric">
+                            <p>TEMPERATURE</p>
+                            <h3 id="temperature">--</h3>
+                        </div>
+
+                        <div class="metric">
+                            <p>WIND</p>
+                            <h3 id="wind">--</h3>
+                        </div>
+
+                        <div class="metric">
+                            <p>VISIBILITY</p>
+                            <h3 id="visibility">--</h3>
+                        </div>
+
+                    </div>
+
+                    <!-- FORECAST -->
+                    <h3 class="forecast-title">
+                        3-Day Weather Forecast
+                    </h3>
+
+                    <div class="forecast" id="forecast">
+
+                        <div class="day">
+                            <p>DAY 1</p>
+                            <h3>--</h3>
+                            <small>Waiting</small>
+                        </div>
+
+                        <div class="day">
+                            <p>DAY 2</p>
+                            <h3>--</h3>
+                            <small>Waiting</small>
+                        </div>
+
+                        <div class="day">
+                            <p>DAY 3</p>
+                            <h3>--</h3>
+                            <small>Waiting</small>
+                        </div>
+
+                    </div>
+
+                    <!-- BUTTONS -->
+                    <div class="button-group">
+
+                        <button class="check-btn" id="checkBtn">
+                            Check Conditions
+                        </button>
+
+                        <button class="map-btn" id="mapBtn">
+                            View Map
+                        </button>
+
+                    </div>
+
+                    <p class="status" id="status">
+                        Select a mountain to check its weather.
+                    </p>
+
+                </div>
+
+                <!-- SAFETY PANEL -->
+                <div class="safety">
+
+                    <h3>Hiking Safety Reminder</h3>
+
+                    <p>
+                        Always check official PAGASA weather advisories,
+                        confirm trail conditions with local guides,
+                        contact the park office, and register before
+                        starting your hike. Weather estimates cannot
+                        guarantee safe climbing conditions.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- FOOTER -->
+        <footer class="container">
+            <span>Weather data powered by OpenWeather API.</span>
+            <span>Bundok Check © 2026</span>
+        </footer>
+
+    </main>
+
+    <!-- LEAFLET JAVASCRIPT -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+    <!-- CUSTOM JAVASCRIPT -->
+    <script src="jscript.js"></script>
+
+</body>
+</html>
