@@ -355,7 +355,7 @@ mountainSearchForm.addEventListener("submit", function(event) {
 
     if (!mountain) {
         mountainSearchStatus.textContent =
-            "No mountain found.";
+            "No mountain found. Try a mountain name or location.";
         return;
     }
 
@@ -462,19 +462,19 @@ function getVerdict(weather) {
 
     if (danger) {
 
-        level = "Don't go";
+        level = "Major";
 
     }
 
     else if (caution) {
 
-        level = "Careful";
+        level = "Moderate";
 
     }
 
     else {
 
-        level = "Go";
+        level = "Minor";
 
     }
 
