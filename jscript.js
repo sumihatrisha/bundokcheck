@@ -355,7 +355,7 @@ mountainSearchForm.addEventListener("submit", function(event) {
 
     if (!mountain) {
         mountainSearchStatus.textContent =
-            "No mountain found. Try a mountain name or location.";
+            "No mountain found.";
         return;
     }
 
