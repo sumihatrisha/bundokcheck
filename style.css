@@ -11,7 +11,7 @@
 
 body {
     font-family: Arial, sans-serif;
-     background: #f5f7f4;
+    background: #f5f7f4;
     color: #1d3026;
 }
 
@@ -141,7 +141,7 @@ header {
     background:
         linear-gradient(90deg, rgba(13, 31, 24, .82) 0%, rgba(13, 31, 24, .56) 45%, rgba(13, 31, 24, .12) 100%),
         linear-gradient(0deg, rgba(12, 27, 21, .3), transparent 35%),
-        url("https://scontent.cdninstagram.com/v/t51.82787-15/641250043_18559678507041411_7909863397386912198_n.jpg?stp=c192.0.576.576a_dst-jpg_e35_s640x640_tt6&_nc_cat=103&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiRkVFRC5iZXN0X2ltYWdlX3VybGdlbi5DMiJ9&_nc_ohc=MX2tiNbNf4UQ7kNvwG6AJkA&_nc_oc=AdoSn9GRVT_swpuK-vioEA0oR_wxAqAqjV9gnlOe4iV8u6ZSLRlxbrYhH_a5g7oJSAk&_nc_zt=23&_nc_ht=scontent.cdninstagram.com&_nc_gid=Gpaj-8I_1D4Y402qvVYgQQ&_nc_ss=7cb02&_nc_ct=RQgsPBUKFQIAAAA&oh=00_AQWhZTHJtmWoyJpKp_MIOIe6_P06Wtj_kFgpWddSsZY3OQ&oe=6B146A1A") center 48% / cover;
+        url("https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=2200&q=85") center 48% / cover;
 }
 
 .hero-content {

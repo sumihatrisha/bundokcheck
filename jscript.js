@@ -98,7 +98,44 @@ const mountains = [
         lat: 14.19,
         lon: 120.62
     },
-        {
+    {
+        name: "Mt. Kanlaon",
+        location: "Negros Occidental / Negros Oriental",
+        elevation: 2465,
+        lat: 10.4100,
+        lon: 123.1300
+    },
+    {
+        name: "Mt. Madja-as",
+        location: "Antique",
+        elevation: 2117,
+        lat: 11.3892,
+        lon: 122.1625
+    },
+    {
+        name: "Mt. Guiting-Guiting",
+        location: "Romblon",
+        elevation: 2058,
+        lat: 12.4167,
+        lon: 122.5692
+    },
+
+    {
+        name: "Mt. Halcon",
+        location: "Oriental Mindoro",
+        elevation: 2582,
+        lat: 13.2625,
+        lon: 120.9950
+    },
+    {
+        name: "Mt. Baco",
+        location: "Oriental / Occidental Mindoro",
+        elevation: 2488,
+        lat: 13.35,
+        lon: 120.97
+    },
+
+    {
         name: "Mt. Apo",
         location: "Davao del Sur / Cotabato",
         elevation: 2954,
@@ -124,42 +161,14 @@ const mountains = [
         location: "Bukidnon",
         elevation: 2880,
         lat: 7.95,
-        lon: 124.80
+        lon: 124.75
     },
     {
         name: "Mt. Ragang",
         location: "Lanao del Sur",
         elevation: 2815,
-        lat: 7.70,
+        lat: 7.68,
         lon: 124.50
-    },
-    {
-        name: "Mt. Talomo",
-        location: "Davao del Sur",
-        elevation: 2693,
-        lat: 7.05,
-        lon: 125.30
-    },
-    {
-        name: "Mt. Tagubud",
-        location: "Davao de Oro",
-        elevation: 2670,
-        lat: 7.445,
-        lon: 126.2267
-    },
-    {
-        name: "Mt. Mangabon",
-        location: "Mindanao",
-        elevation: 2480,
-        lat: 8.50,
-        lon: 125.10
-    },
-    {
-        name: "Mt. Balatukan",
-        location: "Misamis Oriental",
-        elevation: 2450,
-        lat: 8.77,
-        lon: 124.98
     },
     {
         name: "Mt. Malindang",
@@ -183,13 +192,6 @@ const mountains = [
         lon: 126.17
     },
     {
-        name: "Mt. Parker",
-        location: "South Cotabato",
-        elevation: 1824,
-        lat: 6.113,
-        lon: 124.892
-    },
-    {
         name: "Mt. Hibok-Hibok",
         location: "Camiguin",
         elevation: 1332,
@@ -202,20 +204,561 @@ const mountains = [
         elevation: 646,
         lat: 7.877,
         lon: 125.068
-    },
-    {
-        name: "Mt. Makaturing",
-        location: "Lanao del Sur",
-        elevation: 1940,
-        lat: 7.65,
-        lon: 124.32
-    },
-    {
-        name: "Mt. Busa",
-        location: "South Cotabato / Sarangani",
-        elevation: 2083,
-        lat: 6.15,
-        lon: 124.70
     }
-];
-]
+]; 
+
+document.getElementById("mountainCount").textContent =
+    mountains.length + "+";
+
+const map = L.map("map").setView(
+    [12.2, 122.0],
+    5
+);
+
+L.tileLayer(
+    "https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",
+    {
+        attribution: "&copy; OpenStreetMap contributors"
+    }
+).addTo(map);
+
+let selectedMountain = mountains[0];
+
+let markers = [];
+
+mountains.forEach(function(mountain) {
+
+    let marker = L.marker([
+        mountain.lat,
+        mountain.lon
+    ]).addTo(map);
+
+    marker.bindPopup(
+        "<b>" + mountain.name + "</b><br>" +
+        mountain.location + "<br>" +
+        mountain.elevation + " meters"
+    );
+
+    marker.on("click", function() {
+
+        selectMountain(mountain);
+
+    });
+
+    markers.push(marker);
+
+});
+
+const mountainSearchForm =
+    document.getElementById("mountainSearchForm");
+const mountainSearch =
+    document.getElementById("mountainSearch");
+const mountainSearchOptions =
+    document.getElementById("mountainSearchOptions");
+const mountainSearchStatus =
+    document.getElementById("mountainSearchStatus");
+
+mountains.forEach(function(mountain) {
+    const option = document.createElement("option");
+    option.value = mountain.name;
+    option.label = mountain.location;
+    mountainSearchOptions.appendChild(option);
+});
+
+mountainSearchForm.addEventListener("submit", function(event) {
+    event.preventDefault();
+
+    const query = mountainSearch.value.trim().toLocaleLowerCase();
+    if (!query) {
+        mountainSearchStatus.textContent =
+            "Enter a mountain name or location to search.";
+        return;
+    }
+
+    const mountain = mountains.find(function(item) {
+        return item.name.toLocaleLowerCase() === query;
+    }) || mountains.find(function(item) {
+        return item.name.toLocaleLowerCase().includes(query) ||
+            item.location.toLocaleLowerCase().includes(query);
+    });
+
+    if (!mountain) {
+        mountainSearchStatus.textContent =
+            "No mountain found. Try a mountain name or location.";
+        return;
+    }
+
+    selectMountain(mountain);
+    mountainSearchStatus.textContent = "Showing " + mountain.name + ".";
+
+    const marker = markers[mountains.indexOf(mountain)];
+    map.setView([mountain.lat, mountain.lon], 9);
+    marker.openPopup();
+});
+
+
+function selectMountain(mountain) {
+
+    selectedMountain = mountain;
+
+    document.getElementById("mountainName")
+        .textContent = mountain.name;
+
+    document.getElementById("mountainLocation")
+        .textContent =
+        mountain.location + " · " +
+        mountain.elevation.toLocaleString() +
+        " meters";
+
+    document.getElementById("status")
+        .textContent =
+        "Mountain selected. Click Check Conditions.";
+
+}
+
+function getSummitTemperature(
+    temperature,
+    elevation
+) {
+
+    const adjustment =
+        6.5 * (elevation / 1000);
+
+    return temperature - adjustment;
+
+}
+
+function getVerdict(weather) {
+
+    const wind =
+        weather.wind.speed * 3.6;
+
+    const rain =
+        weather.rain?.["1h"] || 0;
+
+    const visibility =
+        weather.visibility / 1000;
+
+    let danger = false;
+    let caution = false;
+
+    let reasons = [];
+
+    if (wind >= 40) {
+
+        danger = true;
+        reasons.push("Strong wind");
+
+    }
+
+    else if (wind >= 25) {
+
+        caution = true;
+        reasons.push("Moderate to strong wind");
+
+    }
+
+    if (rain >= 4) {
+
+        danger = true;
+        reasons.push("Heavy rain");
+
+    }
+
+    else if (rain > 0) {
+
+        caution = true;
+        reasons.push("Rain");
+
+    }
+
+    if (visibility < 1) {
+
+        danger = true;
+        reasons.push("Very low visibility");
+
+    }
+
+    else if (visibility < 3) {
+
+        caution = true;
+        reasons.push("Reduced visibility");
+
+    }
+
+
+    let level;
+
+    if (danger) {
+
+        level = "Don't go";
+
+    }
+
+    else if (caution) {
+
+        level = "Careful";
+
+    }
+
+    else {
+
+        level = "Go";
+
+    }
+
+
+
+    return {
+        level: level,
+        reasons: reasons,
+        wind: wind,
+        visibility: visibility
+    };
+
+}
+
+function displayVerdict(level, reason) {
+
+    const verdict =
+        document.getElementById("verdict");
+
+    verdict.className = "verdict";
+
+
+    if (level === "Careful") {
+
+        verdict.classList.add("yellow");
+
+    }
+
+    else if (level === "Don't go") {
+
+        verdict.classList.add("red");
+
+    }
+
+
+    document.getElementById("verdictTitle")
+        .textContent = level;
+
+    document.getElementById("verdictReason")
+        .textContent = reason;
+
+}
+
+
+/* =====================================
+   WEATHER ICON
+===================================== */
+
+function getWeatherIcon(condition) {
+
+    condition = condition.toLowerCase();
+
+    if (condition.includes("rain")) {
+        return "🌧";
+    }
+
+    if (condition.includes("cloud")) {
+        return "☁️";
+    }
+
+    if (condition.includes("thunder")) {
+        return "⛈";
+    }
+
+    if (
+        condition.includes("fog") ||
+        condition.includes("mist")
+    ) {
+        return "🌫";
+    }
+
+    if (condition.includes("snow")) {
+        return "❄️";
+    }
+
+    return "☀️";
+
+}
+
+async function checkWeather() {
+
+    const status =
+        document.getElementById("status");
+
+    const button =
+        document.getElementById("checkBtn");
+
+
+    // CHECK API KEY
+
+    if (!apiKey) {
+
+        status.textContent =
+            "Enter and save your OpenWeather API key first.";
+
+        return;
+
+    }
+
+
+    button.disabled = true;
+    button.textContent = "Checking...";
+
+    status.textContent =
+        "Getting mountain weather information...";
+
+
+    try {
+
+        const currentURL =
+            "https://api.openweathermap.org/data/2.5/weather" +
+            "?lat=" + selectedMountain.lat +
+            "&lon=" + selectedMountain.lon +
+            "&appid=" + encodeURIComponent(apiKey) +
+            "&units=metric";
+
+        const forecastURL =
+            "https://api.openweathermap.org/data/2.5/forecast" +
+            "?lat=" + selectedMountain.lat +
+            "&lon=" + selectedMountain.lon +
+            "&appid=" + encodeURIComponent(apiKey) +
+            "&units=metric";
+
+        const responses = await Promise.all([
+
+            fetch(currentURL),
+
+            fetch(forecastURL)
+
+        ]);
+
+
+        if (!responses[0].ok || !responses[1].ok) {
+
+            throw new Error(
+                "Weather API error. Check your API key."
+            );
+
+        }
+
+
+        const currentWeather =
+            await responses[0].json();
+
+        const forecastData =
+            await responses[1].json();
+
+        const summitTemp =
+            getSummitTemperature(
+                currentWeather.main.temp,
+                selectedMountain.elevation
+            );
+
+        const result =
+            getVerdict(currentWeather);
+
+        document.getElementById("temperature")
+            .textContent =
+            summitTemp.toFixed(1) + "°C";
+
+        document.getElementById("wind")
+            .textContent =
+            Math.round(result.wind) + " km/h";
+
+        document.getElementById("visibility")
+            .textContent =
+            result.visibility.toFixed(1) + " km";
+
+        const reason = result.reasons.length
+            ? result.reasons.join(", ") +
+              " reported near the mountain."
+            : "No major threshold triggered by available data.";
+
+        displayVerdict(
+            result.level,
+            reason
+        );
+
+        const dailyWeather = {};
+
+
+        forecastData.list.forEach(function(item) {
+
+            const date =
+                new Date(item.dt * 1000)
+                .toLocaleDateString("en-CA");
+
+            if (!dailyWeather[date]) {
+
+                dailyWeather[date] = [];
+
+            }
+
+            dailyWeather[date].push(item);
+
+        });
+
+
+        const days =
+            Object.values(dailyWeather).slice(0, 3);
+
+        const forecastHTML = days.map(
+            function(items, index) {
+
+                const averageTemp =
+                    items.reduce(
+                        (sum, item) =>
+                            sum + item.main.temp,
+                        0
+                    ) / items.length;
+
+
+                const summitForecast =
+                    getSummitTemperature(
+                        averageTemp,
+                        selectedMountain.elevation
+                    );
+
+
+                const representative =
+                    items[Math.floor(items.length / 2)];
+
+
+                const rainChance =
+                    Math.round(
+                        Math.max(
+                            ...items.map(item => item.pop || 0)
+                        ) * 100
+                    );
+
+
+                const dayName =
+                    new Date(items[0].dt * 1000)
+                    .toLocaleDateString(
+                        "en-US",
+                        { weekday: "short" }
+                    );
+
+
+                const label =
+                    index === 0
+                    ? "TODAY"
+                    : dayName.toUpperCase();
+
+
+                const icon =
+                    getWeatherIcon(
+                        representative.weather[0].main
+                    );
+
+
+                return `
+                    <div class="day">
+
+                        <p>${label}</p>
+
+                        <h3>${icon}</h3>
+
+                        <strong>
+                            ${summitForecast.toFixed(0)}°C
+                        </strong>
+
+                        <br>
+
+                        <small>
+                            ${rainChance}% rain chance
+                        </small>
+
+                    </div>
+                `;
+
+            }
+
+        ).join("");
+
+
+        document.getElementById("forecast")
+            .innerHTML = forecastHTML;
+
+
+        status.textContent =
+            "Weather updated for " +
+            selectedMountain.name +
+            ". Conditions are estimates.";
+
+    }
+
+
+    catch(error) {
+
+        status.textContent =
+            error.message;
+
+    }
+
+
+    finally {
+
+        button.disabled = false;
+
+        button.textContent =
+            "Check Conditions";
+
+    }
+
+}
+
+document.getElementById("checkBtn")
+    .addEventListener(
+        "click",
+        checkWeather
+    );
+
+const apiKeyInput = document.getElementById("apiKey");
+const apiKeyStatus = document.getElementById("apiKeyStatus");
+
+if (apiKey) {
+    apiKeyInput.value = apiKey;
+    apiKeyStatus.textContent = "API key saved";
+}
+
+document.getElementById("apiKeyForm")
+    .addEventListener("submit", function(event) {
+
+        event.preventDefault();
+
+        apiKey = apiKeyInput.value.trim();
+
+        if (!apiKey) {
+            localStorage.removeItem("openWeatherApiKey");
+            apiKeyStatus.textContent = "API key removed";
+            apiKeyInput.value = "";
+            document.getElementById("status").textContent =
+                "Enter and save your OpenWeather API key first.";
+            return;
+        }
+
+        localStorage.setItem("openWeatherApiKey", apiKey);
+        apiKeyStatus.textContent = "API key saved";
+        document.getElementById("status").textContent =
+            "API key saved. Select Check Conditions.";
+
+    });
+
+document.getElementById("mapBtn")
+    .addEventListener("click", function() {
+
+        map.fitBounds(
+            mountains.map(m => [
+                m.lat,
+                m.lon
+            ]),
+            { padding: [20, 20] }
+        );
+
+    });
+
+selectMountain(mountains[0]);
