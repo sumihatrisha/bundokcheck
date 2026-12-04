@@ -128,7 +128,7 @@ function initializeWebsite() {
         const marker = L.marker([
             mountain.lat,
             mountain.lon
-        ]).addTo(map);
+        ]);
 
         marker.bindPopup(
             "<b>" + mountain.name + "</b><br>" +
@@ -151,7 +151,7 @@ function initializeWebsite() {
     initializeAPISettings();
     initializeButtons();
 
-    selectMountain(mountains[0]);
+    selectMountain(mountains[0], false);
 
     console.log("Bundok Check initialized successfully.");
 }
@@ -161,11 +161,23 @@ function initializeWebsite() {
    6. SELECT MOUNTAIN
 ========================================= */
 
-function selectMountain(mountain) {
+function selectMountain(mountain, showMarker) {
 
     if (!mountain) return;
 
     selectedMountain = mountain;
+
+    const selectedMarker = markers[mountains.indexOf(mountain)];
+
+    markers.forEach(function(marker) {
+        if (marker !== selectedMarker && map.hasLayer(marker)) {
+            marker.remove();
+        }
+    });
+
+    if (showMarker !== false && selectedMarker && !map.hasLayer(selectedMarker)) {
+        selectedMarker.addTo(map);
+    }
 
     const name = getElement("mountainName");
     const location = getElement("mountainLocation");

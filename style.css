@@ -717,3 +717,595 @@ footer {
     }
 
 }
+
+/* =====================================
+   FIELD ATLAS REDESIGN
+===================================== */
+
+:root {
+    color-scheme: light;
+    --ink: #1d2924;
+    --muted: #78827b;
+    --paper: #f3f1e9;
+    --surface: #fffefa;
+    --forest: #244b3a;
+    --forest-deep: #17362b;
+    --lime: #d7ed83;
+    --line: #e4e3d8;
+    --orange: #e9a15b;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 24px;
+}
+
+body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: "Segoe UI", Arial, sans-serif;
+}
+
+header {
+    position: relative;
+    z-index: 500;
+    gap: clamp(18px, 3vw, 42px);
+    padding: 14px max(5%, calc((100% - 1320px) / 2));
+    background: var(--surface);
+    border-bottom: 1px solid var(--line);
+}
+
+.logo {
+    color: var(--forest);
+    font-size: 21px;
+    letter-spacing: -1px;
+}
+
+.logo span {
+    color: var(--ink);
+    font-weight: 500;
+}
+
+.site-nav {
+    gap: 7px;
+}
+
+.site-nav a {
+    padding: 9px 12px;
+    border-radius: 999px;
+    color: #606a63;
+    font-size: 12px;
+    transition: background .2s, color .2s;
+}
+
+.site-nav a:hover {
+    background: #edf0e6;
+    color: var(--forest);
+}
+
+.api-key-bar {
+    min-width: 250px;
+}
+
+.api-key-bar label {
+    color: var(--muted);
+    letter-spacing: 1px;
+}
+
+.api-key-controls input,
+.mountain-search input {
+    border-color: var(--line);
+    border-radius: 5px;
+    background: #fff;
+}
+
+button,
+.api-key-controls button,
+.mountain-search button {
+    border-radius: 5px;
+    background: var(--forest);
+    color: white;
+    transition: background .2s, transform .2s;
+}
+
+.api-key-controls button:hover,
+.mountain-search button:hover,
+.check-btn:hover {
+    background: #32644c;
+    transform: translateY(-1px);
+}
+
+.container {
+    max-width: 1320px;
+    padding: 42px 32px;
+}
+
+.hero {
+    min-height: 570px;
+    padding: 76px max(7%, calc((100% - 1180px) / 2));
+    background:
+        linear-gradient(90deg, rgba(15, 31, 24, .88) 0%, rgba(15, 31, 24, .63) 44%, rgba(15, 31, 24, .08) 100%),
+        linear-gradient(0deg, rgba(12, 27, 21, .4), transparent 40%),
+        url("https://i.pinimg.com/736x/85/62/a8/8562a863b19d2075eb119f1a22044bfe.jpg") center 48% / cover;
+}
+
+.hero-content {
+    max-width: 650px;
+}
+
+.hero-eyebrow {
+    color: var(--lime);
+    font-size: 10px;
+    letter-spacing: 2.4px;
+}
+
+.hero-eyebrow span {
+    background: var(--orange);
+}
+
+.hero h1 {
+    margin-top: 25px;
+    font-size: clamp(58px, 8vw, 96px);
+    letter-spacing: -5px;
+    line-height: .91;
+}
+
+.hero h1 em {
+    color: var(--lime);
+}
+
+.hero-description {
+    max-width: 420px;
+    margin-top: 25px;
+    font-size: 14px;
+    line-height: 1.85;
+}
+
+.hero-actions {
+    gap: 22px;
+    margin-top: 34px;
+}
+
+.hero-button {
+    gap: 32px;
+    padding: 15px 19px;
+    border-radius: 5px;
+    background: var(--lime);
+    color: var(--forest-deep);
+}
+
+.hero-button:hover {
+    background: white;
+}
+
+.hero-caption {
+    right: max(5%, calc((100% - 1320px) / 2));
+    bottom: 28px;
+    font-size: 10px;
+    letter-spacing: .8px;
+    text-transform: uppercase;
+}
+
+.caption-line {
+    background: var(--orange);
+}
+
+.intro-strip {
+    max-width: 1260px;
+    min-height: 92px;
+    padding: 20px 30px;
+    border-bottom-color: #dcdacf;
+}
+
+.intro-stat {
+    gap: 11px;
+}
+
+.intro-stat strong {
+    color: var(--forest);
+    font-family: Georgia, serif;
+    font-size: 30px;
+}
+
+.intro-stat span,
+.intro-strip > p {
+    color: #69736b;
+    font-size: 12px;
+}
+
+.region-tags span {
+    border-color: #d7d9ca;
+    border-radius: 4px;
+    color: #59645c;
+    font-size: 10px;
+    letter-spacing: .5px;
+    text-transform: uppercase;
+}
+
+.dashboard {
+    grid-template-columns: minmax(0, 1.45fr) minmax(360px, .85fr);
+    align-items: start;
+    gap: 22px;
+}
+
+.card {
+    border: 1px solid #e6e4da;
+    border-radius: 7px;
+    background: var(--surface);
+    box-shadow: 0 12px 35px rgba(34, 45, 37, .055);
+}
+
+.card-header {
+    min-height: 72px;
+    padding: 18px 21px;
+    border-bottom-color: var(--line);
+}
+
+.card-header h2 {
+    font-family: Georgia, serif;
+    font-size: 19px;
+    font-weight: 500;
+    letter-spacing: -.3px;
+}
+
+.card-header span {
+    color: var(--muted);
+    font-size: 11px;
+}
+
+.mountain-search {
+    padding: 15px 20px;
+}
+
+.mountain-search input {
+    padding: 12px;
+    font-size: 12px;
+}
+
+.mountain-search input:focus,
+.api-key-controls input:focus {
+    outline: 2px solid rgba(75, 120, 81, .32);
+    outline-offset: 1px;
+}
+
+.mountain-search button {
+    padding: 0 18px;
+}
+
+.search-status {
+    padding: 0 20px 12px;
+}
+
+#map {
+    height: 560px;
+    border-top: 1px solid var(--line);
+}
+
+.weather-card {
+    padding: 25px;
+    border-color: var(--forest-deep);
+    background:
+        radial-gradient(ellipse at 100% 0%, rgba(215, 237, 131, .13), transparent 40%),
+        var(--forest-deep);
+    color: #f5f4e9;
+}
+
+.label {
+    color: #b6c1ac;
+    font-size: 10px;
+    letter-spacing: 1.5px;
+}
+
+.mountain-name {
+    margin-top: 10px;
+    font-family: Georgia, serif;
+    font-size: 31px;
+    font-weight: 500;
+    letter-spacing: -.6px;
+}
+
+.mountain-location {
+    color: #b6c1ac;
+    font-size: 12px;
+}
+
+.verdict {
+    position: relative;
+    margin: 22px 0;
+    padding: 16px 17px 16px 20px;
+    border: 1px solid rgba(215, 237, 131, .15);
+    border-radius: 5px;
+    background: rgba(215, 237, 131, .1);
+    color: #e8f4bd;
+}
+
+.verdict:before {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    width: 3px;
+    background: var(--lime);
+    content: "";
+}
+
+.verdict.yellow {
+    border-color: rgba(233, 161, 91, .2);
+    background: rgba(233, 161, 91, .13);
+    color: #ffd5a9;
+}
+
+.verdict.yellow:before {
+    background: var(--orange);
+}
+
+.verdict.red {
+    border-color: rgba(245, 128, 115, .2);
+    background: rgba(245, 128, 115, .13);
+    color: #ffc2b9;
+}
+
+.verdict.red:before {
+    background: #f58073;
+}
+
+.verdict h3 {
+    font-size: 17px;
+}
+
+.verdict p {
+    color: inherit;
+    font-size: 11px;
+    line-height: 1.5;
+    opacity: .88;
+}
+
+.metrics {
+    gap: 8px;
+}
+
+.metric {
+    padding: 13px 10px;
+    border: 1px solid rgba(255, 255, 255, .09);
+    border-radius: 5px;
+    background: rgba(255, 255, 255, .055);
+}
+
+.metric p {
+    color: #b6c1ac;
+    font-size: 9px;
+    letter-spacing: .7px;
+}
+
+.metric h3 {
+    color: #f5f4e9;
+    font-family: Georgia, serif;
+    font-size: 19px;
+    font-weight: 500;
+}
+
+.forecast-title {
+    margin: 23px 0 12px;
+    color: #f5f4e9;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.day {
+    border-color: rgba(255, 255, 255, .1);
+    border-radius: 5px;
+    background: rgba(255, 255, 255, .035);
+}
+
+.day p,
+.day small {
+    color: #b6c1ac;
+}
+
+.day h3 {
+    font-size: 22px;
+}
+
+.day strong {
+    color: #f5f4e9;
+    font-size: 12px;
+}
+
+.button-group {
+    margin-top: 20px;
+}
+
+.check-btn {
+    background: var(--lime);
+    color: var(--forest-deep);
+}
+
+.check-btn:hover {
+    background: #e5f5aa;
+}
+
+.map-btn {
+    border: 1px solid rgba(255, 255, 255, .16);
+    background: transparent;
+    color: #f5f4e9;
+}
+
+.map-btn:hover {
+    background: rgba(255, 255, 255, .08);
+}
+
+.status {
+    color: #b6c1ac;
+    line-height: 1.5;
+}
+
+.safety {
+    padding: 19px 20px;
+    border: 1px solid #e1dfd3;
+    border-radius: 6px;
+    background: #eae9de;
+}
+
+.safety h3 {
+    color: var(--forest);
+    font-family: Georgia, serif;
+    font-size: 16px;
+    font-weight: 500;
+}
+
+.safety p {
+    color: #68736b;
+    font-size: 11px;
+}
+
+footer {
+    color: #737d75;
+}
+
+@media (max-width: 1000px) {
+    header {
+        padding-right: 4%;
+        padding-left: 4%;
+    }
+
+    .dashboard {
+        grid-template-columns: minmax(0, 1fr) minmax(310px, .85fr);
+        gap: 16px;
+    }
+
+    .card-header {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 5px;
+    }
+}
+
+@media (max-width: 850px) {
+    .dashboard {
+        grid-template-columns: 1fr;
+    }
+
+    .card-header {
+        align-items: center;
+        flex-direction: row;
+    }
+
+    .weather-card {
+        padding: 24px;
+    }
+}
+
+@media (max-width: 700px) {
+    header {
+        flex-wrap: wrap;
+    }
+
+    .site-nav {
+        order: 2;
+        width: 100%;
+        justify-content: space-between;
+    }
+
+    .api-key-bar {
+        min-width: 0;
+        flex: 1;
+    }
+}
+
+@media (max-width: 600px) {
+    header {
+        gap: 12px 16px;
+        padding: 13px 16px;
+    }
+
+    .site-nav {
+        gap: 4px;
+    }
+
+    .site-nav a {
+        padding: 8px 9px;
+        font-size: 11px;
+    }
+
+    .api-key-bar {
+        width: 100%;
+        flex: auto;
+    }
+
+    .container {
+        padding: 26px 15px;
+    }
+
+    .hero {
+        min-height: 490px;
+        padding: 52px 22px 75px;
+        background-position: 58% center;
+    }
+
+    .hero h1 {
+        font-size: clamp(56px, 15vw, 72px);
+        letter-spacing: -3px;
+    }
+
+    .hero-description {
+        max-width: 340px;
+    }
+
+    .hero-actions {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 17px;
+    }
+
+    .hero-caption {
+        right: 20px;
+        bottom: 19px;
+        max-width: 230px;
+        text-align: right;
+    }
+
+    .intro-strip {
+        gap: 16px;
+        padding: 18px 16px;
+    }
+
+    .intro-stat {
+        gap: 7px;
+    }
+
+    .intro-stat strong {
+        font-size: 25px;
+    }
+
+    .intro-stat span {
+        font-size: 10px;
+    }
+
+    .region-tags {
+        width: 100%;
+    }
+
+    .region-tags span {
+        flex: 1;
+        padding: 7px 4px;
+        text-align: center;
+    }
+
+    .card-header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    #map {
+        height: 390px;
+    }
+
+    .weather-card {
+        padding: 21px 17px;
+    }
+
+    footer {
+        display: block;
+        line-height: 2;
+    }
+}
