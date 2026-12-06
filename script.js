@@ -1,3 +1,4 @@
+
 /* =========================================
    1. API KEY
 ========================================= */
@@ -16,6 +17,7 @@ try {
 ========================================= */
 
 const mountains = [
+    // LUZON
     { name: "Mt. Pulag", location: "Benguet / Ifugao", elevation: 2926, lat: 16.5975, lon: 120.8992 },
     { name: "Mt. Tabayoc", location: "Benguet", elevation: 2842, lat: 16.70, lon: 120.90 },
     { name: "Mt. Amuyao", location: "Mountain Province", elevation: 2702, lat: 17.03, lon: 121.03 },
@@ -30,11 +32,15 @@ const mountains = [
     { name: "Mt. Batulao", location: "Batangas", elevation: 811, lat: 14.07, lon: 120.80 },
     { name: "Mt. Ulap", location: "Benguet", elevation: 1846, lat: 16.370, lon: 120.630 },
     { name: "Mt. Pico de Loro", location: "Cavite / Batangas", elevation: 688, lat: 14.19, lon: 120.62 },
+
+    // VISAYAS
     { name: "Mt. Kanlaon", location: "Negros Occidental / Negros Oriental", elevation: 2465, lat: 10.4100, lon: 123.1300 },
     { name: "Mt. Madja-as", location: "Antique", elevation: 2117, lat: 11.3892, lon: 122.1625 },
     { name: "Mt. Guiting-Guiting", location: "Romblon", elevation: 2058, lat: 12.4167, lon: 122.5692 },
     { name: "Mt. Halcon", location: "Oriental Mindoro", elevation: 2582, lat: 13.2625, lon: 120.9950 },
     { name: "Mt. Baco", location: "Oriental / Occidental Mindoro", elevation: 2488, lat: 13.35, lon: 120.97 },
+
+    // MINDANAO
     { name: "Mt. Apo", location: "Davao del Sur / Cotabato", elevation: 2954, lat: 6.98734, lon: 125.27103 },
     { name: "Mt. Dulang-Dulang", location: "Bukidnon", elevation: 2938, lat: 8.1167, lon: 124.9233 },
     { name: "Mt. Kitanglad", location: "Bukidnon", elevation: 2899, lat: 8.136, lon: 124.915 },
@@ -71,6 +77,12 @@ let selectedMountain = mountains[0];
 let markers = [];
 let map = null;
 
+// Philippines boundaries
+const philippinesBounds = L.latLngBounds(
+    [4.0, 114.0],
+    [22.5, 128.0]
+);
+
 
 /* =========================================
    5. INITIALIZE WEBSITE
@@ -85,7 +97,6 @@ function initializeWebsite() {
     }
 
     // Check Leaflet
-
     if (typeof L === "undefined") {
 
         console.error("Leaflet is not loaded.");
@@ -101,17 +112,28 @@ function initializeWebsite() {
     }
 
     // Check map element
-
     const mapElement = getElement("map");
 
-    if (!mapElement) {
-        return;
-    }
+    if (!mapElement) return;
 
-    // Create map
+    // =====================================
+    // PHILIPPINES ONLY MAP
+    // =====================================
 
-    map = L.map("map").setView([12.2, 122.0], 5);
+    map = L.map("map", {
+        center: [12.2, 122.0],
+        zoom: 5,
 
+        // Restrict map movement
+        maxBounds: philippinesBounds,
+        maxBoundsViscosity: 1.0,
+
+        // Zoom restrictions
+        minZoom: 5,
+        maxZoom: 12
+    });
+
+    // Load map tiles
     L.tileLayer(
         "https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",
         {
@@ -120,8 +142,12 @@ function initializeWebsite() {
         }
     ).addTo(map);
 
+    // Show entire Philippines
+    map.fitBounds(philippinesBounds);
 
-    // Create mountain markers
+    // =====================================
+    // CREATE MOUNTAIN MARKERS
+    // =====================================
 
     mountains.forEach(function(mountain) {
 
@@ -144,9 +170,7 @@ function initializeWebsite() {
 
     });
 
-
     // Initialize other features
-
     initializeSearch();
     initializeAPISettings();
     initializeButtons();
@@ -198,7 +222,6 @@ function selectMountain(mountain, showMarker) {
         status.textContent =
             "Mountain selected. Click Check Conditions.";
     }
-
 }
 
 
@@ -214,9 +237,6 @@ function initializeSearch() {
     const searchStatus = getElement("mountainSearchStatus");
 
     if (!form || !input || !options) return;
-
-
-    // Populate mountain options
 
     options.innerHTML = "";
 
@@ -250,7 +270,6 @@ function initializeSearch() {
             return;
         }
 
-
         const mountain = mountains.find(function(item) {
 
             return item.name.toLowerCase() === query;
@@ -262,7 +281,6 @@ function initializeSearch() {
 
         });
 
-
         if (!mountain) {
 
             if (searchStatus) {
@@ -273,14 +291,12 @@ function initializeSearch() {
             return;
         }
 
-
         selectMountain(mountain);
 
         if (searchStatus) {
             searchStatus.textContent =
                 "Showing " + mountain.name + ".";
         }
-
 
         const index = mountains.indexOf(mountain);
         const marker = markers[index];
@@ -313,7 +329,6 @@ function getSummitTemperature(temperature) {
     // This is not a measured summit temperature.
 
     return temperature;
-
 }
 
 
@@ -324,7 +339,6 @@ function getSummitTemperature(temperature) {
 function getVerdict(weather) {
 
     const wind = (weather.wind?.speed || 0) * 3.6;
-
     const rain = weather.rain?.["1h"] || 0;
 
     const visibility =
@@ -337,9 +351,7 @@ function getVerdict(weather) {
 
     const reasons = [];
 
-
     // WIND
-
     if (wind >= 40) {
 
         danger = true;
@@ -352,9 +364,7 @@ function getVerdict(weather) {
 
     }
 
-
     // RAIN
-
     if (rain >= 4) {
 
         danger = true;
@@ -367,9 +377,7 @@ function getVerdict(weather) {
 
     }
 
-
     // VISIBILITY
-
     if (visibility !== null) {
 
         if (visibility < 1) {
@@ -386,9 +394,7 @@ function getVerdict(weather) {
 
     }
 
-
     // THUNDERSTORM
-
     const condition =
         weather.weather?.[0]?.main?.toLowerCase() || "";
 
@@ -399,9 +405,7 @@ function getVerdict(weather) {
 
     }
 
-
     // FINAL VERDICT
-
     let level = "Go";
 
     if (danger) {
@@ -414,14 +418,12 @@ function getVerdict(weather) {
 
     }
 
-
     return {
         level: level,
         reasons: reasons,
         wind: wind,
         visibility: visibility
     };
-
 }
 
 
@@ -451,7 +453,6 @@ function displayVerdict(level, reason) {
 
     title.textContent = level;
     description.textContent = reason;
-
 }
 
 
@@ -464,11 +465,8 @@ function getWeatherIcon(condition) {
     condition = (condition || "").toLowerCase();
 
     if (condition.includes("thunder")) return "⛈";
-
     if (condition.includes("rain")) return "🌧";
-
     if (condition.includes("drizzle")) return "🌦";
-
     if (condition.includes("cloud")) return "☁️";
 
     if (condition.includes("fog") ||
@@ -478,7 +476,6 @@ function getWeatherIcon(condition) {
     if (condition.includes("snow")) return "❄️";
 
     return "☀️";
-
 }
 
 
@@ -493,7 +490,6 @@ function getLocalDate(timestamp, offset) {
     );
 
     return date.toISOString().slice(0, 10);
-
 }
 
 
@@ -507,14 +503,10 @@ function displayForecast(data) {
 
     if (!forecast || !data.list || !data.city) return;
 
-
     const daily = {};
-
     const offset = data.city.timezone || 0;
 
-
     // Group forecasts by local date
-
     data.list.forEach(function(item) {
 
         const date = getLocalDate(item.dt, offset);
@@ -527,14 +519,11 @@ function displayForecast(data) {
 
     });
 
-
     const dates = Object.keys(daily)
         .sort()
         .slice(0, 3);
 
-
     // Build forecast cards
-
     forecast.innerHTML = dates.map(function(date, index) {
 
         const items = daily[date];
@@ -544,7 +533,6 @@ function displayForecast(data) {
             return sum + item.main.temp;
 
         }, 0) / items.length;
-
 
         const representative =
             items[Math.floor(items.length / 2)];
@@ -557,23 +545,19 @@ function displayForecast(data) {
             ) * 100
         );
 
-
         const dayName = new Date(date + "T12:00:00Z")
             .toLocaleDateString("en-US", {
                 weekday: "short",
                 timeZone: "UTC"
             });
 
-
         const label = index === 0
             ? "TODAY"
             : dayName.toUpperCase();
 
-
         const icon = getWeatherIcon(
             representative.weather?.[0]?.main
         );
-
 
         return `
             <div class="day">
@@ -601,18 +585,13 @@ async function checkWeather() {
 
     if (!status || !button) return;
 
-
-    // API KEY CHECK
-
     if (!apiKey) {
 
         status.textContent =
             "Enter and save your OpenWeather API key first.";
 
         return;
-
     }
-
 
     if (!selectedMountain) {
 
@@ -620,12 +599,9 @@ async function checkWeather() {
             "Please select a mountain first.";
 
         return;
-
     }
 
-
     if (button.disabled) return;
-
 
     button.disabled = true;
     button.textContent = "Checking...";
@@ -633,12 +609,10 @@ async function checkWeather() {
     status.textContent =
         "Getting mountain weather information...";
 
-
     try {
 
         const baseURL =
             "https://api.openweathermap.org/data/2.5/";
-
 
         const parameters =
             "?lat=" + selectedMountain.lat +
@@ -646,24 +620,19 @@ async function checkWeather() {
             "&appid=" + encodeURIComponent(apiKey) +
             "&units=metric";
 
-
         const urls = [
             baseURL + "weather" + parameters,
             baseURL + "forecast" + parameters
         ];
 
-
         // FETCH WEATHER
-
         const responses = await Promise.all(
             urls.map(function(url) {
                 return fetch(url);
             })
         );
 
-
         // CHECK ERRORS
-
         for (const response of responses) {
 
             if (!response.ok) {
@@ -678,33 +647,25 @@ async function checkWeather() {
                 }
 
                 throw new Error(message);
-
             }
 
         }
 
-
         // READ DATA
-
         const current = await responses[0].json();
         const forecast = await responses[1].json();
-
 
         if (!current.main || !current.weather?.length) {
             throw new Error("Invalid current weather data.");
         }
 
-
         if (!forecast.list?.length) {
             throw new Error("Forecast data is unavailable.");
         }
 
-
         // TEMPERATURE
-
         const temperature =
             getSummitTemperature(current.main.temp);
-
 
         const temperatureElement =
             getElement("temperature");
@@ -714,11 +675,8 @@ async function checkWeather() {
                 temperature.toFixed(1) + "°C";
         }
 
-
         // VERDICT
-
         const result = getVerdict(current);
-
 
         const windElement = getElement("wind");
 
@@ -726,7 +684,6 @@ async function checkWeather() {
             windElement.textContent =
                 Math.round(result.wind) + " km/h";
         }
-
 
         const visibilityElement =
             getElement("visibility");
@@ -740,26 +697,20 @@ async function checkWeather() {
 
         }
 
-
         const reason = result.reasons.length > 0
             ? result.reasons.join(", ") +
               " reported near the mountain."
             : "No major threshold triggered by available data.";
 
-
         displayVerdict(result.level, reason);
 
-
         // FORECAST
-
         displayForecast(forecast);
-
 
         status.textContent =
             "Weather updated for " +
             selectedMountain.name +
             ". Conditions are estimates, not a safety guarantee.";
-
 
     } catch (error) {
 
@@ -790,7 +741,6 @@ function initializeAPISettings() {
 
     if (!input || !form) return;
 
-
     if (apiKey) {
 
         input.value = apiKey;
@@ -801,13 +751,11 @@ function initializeAPISettings() {
 
     }
 
-
     form.addEventListener("submit", function(event) {
 
         event.preventDefault();
 
         const newKey = input.value.trim();
-
 
         if (!newKey) {
 
@@ -831,9 +779,7 @@ function initializeAPISettings() {
             }
 
             return;
-
         }
-
 
         apiKey = newKey;
 
@@ -849,7 +795,6 @@ function initializeAPISettings() {
             console.error("Unable to save API key:", error);
 
         }
-
 
         if (keyStatus) {
             keyStatus.textContent = "API key saved";
@@ -879,7 +824,6 @@ function initializeButtons() {
         checkButton.addEventListener("click", checkWeather);
     }
 
-
     const mapButton = getElement("mapBtn");
 
     if (mapButton) {
@@ -888,15 +832,13 @@ function initializeButtons() {
 
             if (!map) return;
 
-            const bounds = L.latLngBounds(
-                mountains.map(function(mountain) {
-                    return [mountain.lat, mountain.lon];
-                })
+            // Show the entire Philippines only
+            map.fitBounds(
+                philippinesBounds,
+                {
+                    padding: [20, 20]
+                }
             );
-
-            map.fitBounds(bounds, {
-                padding: [20, 20]
-            });
 
         });
 
