@@ -756,9 +756,22 @@ header {
 }
 
 .logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
     color: var(--forest);
     font-size: 21px;
     letter-spacing: -1px;
+}
+
+.logo-image {
+    width: 36px;
+    height: 36px;
+    flex: none;
+    border: 2px solid #e6e9d8;
+    border-radius: 50%;
+    object-fit: cover;
+    object-position: center 28%;
 }
 
 .logo span {
