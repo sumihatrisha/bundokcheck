@@ -1060,6 +1060,82 @@ button,
     opacity: .88;
 }
 
+.safety-index {
+    margin: -5px 0 21px;
+    padding: 15px 16px;
+    border: 1px solid rgba(255, 255, 255, .1);
+    border-radius: 5px;
+    background: rgba(255, 255, 255, .045);
+}
+
+.safety-index-header {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.safety-index-header p {
+    color: #b6c1ac;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+.safety-index-header strong {
+    color: var(--lime);
+    font-family: Georgia, serif;
+    font-size: 25px;
+    font-weight: 500;
+    line-height: 1;
+}
+
+.safety-index-header small {
+    margin-left: 3px;
+    color: #b6c1ac;
+    font-family: "Segoe UI", Arial, sans-serif;
+    font-size: 11px;
+}
+
+.safety-index-track {
+    height: 7px;
+    margin-top: 12px;
+    overflow: hidden;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, .12);
+}
+
+.safety-index-fill {
+    width: 0;
+    height: 100%;
+    border-radius: inherit;
+    background: var(--lime);
+    transition: width .45s ease, background-color .25s ease;
+}
+
+.safety-index.caution .safety-index-header strong {
+    color: #ffd5a9;
+}
+
+.safety-index.caution .safety-index-fill {
+    background: var(--orange);
+}
+
+.safety-index.high-risk .safety-index-header strong {
+    color: #ffc2b9;
+}
+
+.safety-index.high-risk .safety-index-fill {
+    background: #f58073;
+}
+
+.safety-index-note {
+    margin-top: 9px;
+    color: #b6c1ac;
+    font-size: 10px;
+    line-height: 1.5;
+}
+
 .metrics {
     gap: 8px;
 }

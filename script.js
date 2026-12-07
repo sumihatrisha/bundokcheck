@@ -189,6 +189,7 @@ function selectMountain(mountain, showMarker) {
 
     if (!mountain) return;
 
+    const mountainChanged = selectedMountain !== mountain;
     selectedMountain = mountain;
 
     const selectedMarker = markers[mountains.indexOf(mountain)];
@@ -218,6 +219,10 @@ function selectMountain(mountain, showMarker) {
             " meters";
     }
 
+    if (mountainChanged) {
+        displaySafetyIndex(null);
+    }
+
     if (status) {
         status.textContent =
             "Mountain selected. Click Check Conditions.";
@@ -237,6 +242,9 @@ function initializeSearch() {
     const searchStatus = getElement("mountainSearchStatus");
 
     if (!form || !input || !options) return;
+
+
+    // Populate mountain options
 
     options.innerHTML = "";
 
@@ -348,6 +356,7 @@ function getVerdict(weather) {
 
     let danger = false;
     let caution = false;
+    let riskPoints = 0;
 
     const reasons = [];
 
@@ -355,11 +364,13 @@ function getVerdict(weather) {
     if (wind >= 40) {
 
         danger = true;
+        riskPoints += 55;
         reasons.push("Strong wind");
 
     } else if (wind >= 25) {
 
         caution = true;
+        riskPoints += 25;
         reasons.push("Moderate to strong wind");
 
     }
@@ -368,11 +379,13 @@ function getVerdict(weather) {
     if (rain >= 4) {
 
         danger = true;
+        riskPoints += 50;
         reasons.push("Heavy rain");
 
     } else if (rain > 0) {
 
         caution = true;
+        riskPoints += 10;
         reasons.push("Rain");
 
     }
@@ -383,11 +396,13 @@ function getVerdict(weather) {
         if (visibility < 1) {
 
             danger = true;
+            riskPoints += 50;
             reasons.push("Very low visibility");
 
         } else if (visibility < 3) {
 
             caution = true;
+            riskPoints += 15;
             reasons.push("Reduced visibility");
 
         }
@@ -401,6 +416,7 @@ function getVerdict(weather) {
     if (condition === "thunderstorm") {
 
         danger = true;
+        riskPoints += 60;
         reasons.push("Thunderstorm");
 
     }
@@ -422,14 +438,52 @@ function getVerdict(weather) {
         level: level,
         reasons: reasons,
         wind: wind,
-        visibility: visibility
+        visibility: visibility,
+        safetyIndex: Math.max(0, 100 - riskPoints)
     };
 }
 
 
 /* =========================================
-   10. DISPLAY VERDICT
+   10. SAFETY INDEX AND VERDICT
 ========================================= */
+
+function displaySafetyIndex(score) {
+
+    const container = getElement("safetyIndex");
+    const scoreElement = getElement("safetyScore");
+    const track = getElement("safetyIndexTrack");
+    const fill = getElement("safetyIndexFill");
+    const note = getElement("safetyIndexNote");
+
+    if (!container || !scoreElement || !track || !fill || !note) return;
+
+    container.classList.remove("caution", "high-risk");
+
+    if (score === null) {
+        scoreElement.textContent = "--";
+        fill.style.width = "0%";
+        track.removeAttribute("aria-valuenow");
+        track.setAttribute("aria-valuetext", "Not calculated");
+        note.textContent =
+            "Check conditions to calculate a weather estimate.";
+        return;
+    }
+
+    scoreElement.textContent = String(score);
+    fill.style.width = score + "%";
+    track.setAttribute("aria-valuenow", String(score));
+    track.setAttribute("aria-valuetext", score + " out of 100");
+    note.textContent =
+        "Weather-only estimate; trail conditions may differ.";
+
+    if (score <= 50) {
+        container.classList.add("high-risk");
+    } else if (score < 80) {
+        container.classList.add("caution");
+    }
+}
+
 
 function displayVerdict(level, reason) {
 
@@ -601,6 +655,8 @@ async function checkWeather() {
         return;
     }
 
+    const weatherMountain = selectedMountain;
+
     if (button.disabled) return;
 
     button.disabled = true;
@@ -615,8 +671,8 @@ async function checkWeather() {
             "https://api.openweathermap.org/data/2.5/";
 
         const parameters =
-            "?lat=" + selectedMountain.lat +
-            "&lon=" + selectedMountain.lon +
+            "?lat=" + weatherMountain.lat +
+            "&lon=" + weatherMountain.lon +
             "&appid=" + encodeURIComponent(apiKey) +
             "&units=metric";
 
@@ -663,6 +719,8 @@ async function checkWeather() {
             throw new Error("Forecast data is unavailable.");
         }
 
+        if (selectedMountain !== weatherMountain) return;
+
         // TEMPERATURE
         const temperature =
             getSummitTemperature(current.main.temp);
@@ -677,6 +735,7 @@ async function checkWeather() {
 
         // VERDICT
         const result = getVerdict(current);
+        displaySafetyIndex(result.safetyIndex);
 
         const windElement = getElement("wind");
 
@@ -709,7 +768,7 @@ async function checkWeather() {
 
         status.textContent =
             "Weather updated for " +
-            selectedMountain.name +
+            weatherMountain.name +
             ". Conditions are estimates, not a safety guarantee.";
 
     } catch (error) {
