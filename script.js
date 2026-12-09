@@ -225,7 +225,7 @@ function selectMountain(mountain, showMarker) {
 
     if (status) {
         status.textContent =
-            "Mountain selected. Click Check Conditions.";
+            "Mountain selected. Click Check Weather.";
     }
 }
 
@@ -781,7 +781,7 @@ async function checkWeather() {
     } finally {
 
         button.disabled = false;
-        button.textContent = "Check Conditions";
+        button.textContent = "Check Weather";
 
     }
 
@@ -863,7 +863,7 @@ function initializeAPISettings() {
 
         if (status) {
             status.textContent =
-                "API key saved. Select Check Conditions.";
+                "API key saved. Select Check Weather.";
         }
 
     });
